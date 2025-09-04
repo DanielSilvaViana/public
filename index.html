@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Missões Gamer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>🎮 Minhas Missões Gamer</h1>
+
+    <form id="form-add" autocomplete="off" class="row wrap">
+      <input id="game" placeholder="Jogo (ex: Resident Evil 4)" required />
+      <input id="mission" placeholder="Missão/Objetivo (ex: zerar campanha)" required />
+      <input id="platform" placeholder="Plataforma (PS5, PC, Xbox…)" />
+      <select id="status">
+        <option value="backlog">Na fila</option>
+        <option value="playing">Jogando</option>
+        <option value="done">Concluído</option>
+      </select>
+      <select id="priority">
+        <option value="5">Prioridade 5</option>
+        <option value="4">Prioridade 4</option>
+        <option value="3" selected>Prioridade 3</option>
+        <option value="2">Prioridade 2</option>
+        <option value="1">Prioridade 1</option>
+      </select>
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <div class="row wrap">
+      <input id="search" class="search" placeholder="Buscar por jogo ou missão…" />
+      <select id="fStatus">
+        <option value="">Todos status</option>
+        <option value="backlog">Na fila</option>
+        <option value="playing">Jogando</option>
+        <option value="done">Concluído</option>
+      </select>
+      <input id="fPlatform" placeholder="Filtrar plataforma…" />
+      <button id="btnClear">Limpar</button>
+    </div>
+
+    <section id="summary" class="summary"></section>
+
+    <ul id="list" class="list"></ul>
+
+    <template id="tpl-item">
+      <li class="item">
+        <label class="left">
+          <input type="checkbox" class="chk" />
+          <span class="txt"></span>
+          <small class="platform"></small>
+        </label>
+        <div class="badges">
+          <span class="badge status"></span>
+          <span class="badge priority"></span>
+        </div>
+        <div class="right">
+          <button class="edit" title="Editar">✏️</button>
+          <button class="del" title="Excluir">🗑️</button>
+        </div>
+      </li>
+    </template>
+
+    <footer class="footer">
+      <small>HTML/CSS/JS + Express + SQLite • filtros + resumo</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
